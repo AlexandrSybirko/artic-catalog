@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import ArtworkCard from './components/ArtworkCard'
+import ArtworkModal from './components/ArtworkModal'
 import EmptyResults from './components/EmptyResults'
 import ErrorMessage from './components/ErrorMessage'
 import SearchBar from './components/SearchBar'
@@ -7,11 +8,23 @@ import Spinner from './components/Spinner'
 import ThemeToggle from './components/ThemeToggle'
 import { useArtworks } from './hooks/useArtworks'
 import { useTheme } from './hooks/useTheme'
+import type { Artwork } from './types'
 
 export default function App() {
   const state = useArtworks()
   const { theme, toggle } = useTheme()
   const [query, setQuery] = useState('')
+  const [selected, setSelected] = useState<Artwork | null>(null)
+  const triggerRef = useRef<HTMLElement | null>(null)
+
+  const open = (artwork: Artwork, trigger: HTMLElement) => {
+    triggerRef.current = trigger
+    setSelected(artwork)
+  }
+  const close = () => {
+    setSelected(null)
+    triggerRef.current?.focus()
+  }
 
   const artworks = state.status === 'success' ? state.artworks : null
   const filtered = useMemo(() => {
@@ -43,13 +56,14 @@ export default function App() {
             ) : (
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {filtered.map((a) => (
-                  <ArtworkCard key={a.id} artwork={a} />
+                  <ArtworkCard key={a.id} artwork={a} onOpen={open} />
                 ))}
               </div>
             )}
           </>
         )}
       </main>
+      {selected && <ArtworkModal artwork={selected} onClose={close} />}
     </div>
   )
 }
