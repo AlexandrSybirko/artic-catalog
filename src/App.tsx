@@ -1,10 +1,26 @@
+import { useMemo, useState } from 'react'
 import ArtworkCard from './components/ArtworkCard'
+import EmptyResults from './components/EmptyResults'
 import ErrorMessage from './components/ErrorMessage'
+import SearchBar from './components/SearchBar'
 import Spinner from './components/Spinner'
 import { useArtworks } from './hooks/useArtworks'
 
 export default function App() {
   const state = useArtworks()
+  const [query, setQuery] = useState('')
+
+  const artworks = state.status === 'success' ? state.artworks : null
+  const filtered = useMemo(() => {
+    if (!artworks) return []
+    const q = query.trim().toLowerCase()
+    if (!q) return artworks
+    return artworks.filter(
+      (a) =>
+        a.title.toLowerCase().includes(q) ||
+        (a.artist_display ?? '').toLowerCase().includes(q),
+    )
+  }, [artworks, query])
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -16,11 +32,18 @@ export default function App() {
         {state.status === 'loading' && <Spinner />}
         {state.status === 'error' && <ErrorMessage message={state.message} />}
         {state.status === 'success' && (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {state.artworks.map((a) => (
-              <ArtworkCard key={a.id} artwork={a} />
-            ))}
-          </div>
+          <>
+            <SearchBar value={query} onChange={setQuery} />
+            {filtered.length === 0 ? (
+              <EmptyResults />
+            ) : (
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {filtered.map((a) => (
+                  <ArtworkCard key={a.id} artwork={a} />
+                ))}
+              </div>
+            )}
+          </>
         )}
       </main>
     </div>
