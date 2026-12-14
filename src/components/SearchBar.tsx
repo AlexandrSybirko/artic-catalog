@@ -17,7 +17,7 @@ export default function SearchBar({ value, onChange }: Props) {
         onChange={(e) => onChange(e.target.value)}
         placeholder="Пошук за назвою або автором…"
         aria-label="Пошук за назвою або автором"
-        className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pr-10 pl-4 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-slate-400 focus:outline-none"
+        className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pr-10 pl-4 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-slate-400 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-slate-500"
       />
       {value !== '' && (
         <button
@@ -27,7 +27,7 @@ export default function SearchBar({ value, onChange }: Props) {
             onChange('')
             inputRef.current?.focus()
           }}
-          className="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+          className="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
         >
           ×
         </button>

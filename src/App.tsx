@@ -4,10 +4,13 @@ import EmptyResults from './components/EmptyResults'
 import ErrorMessage from './components/ErrorMessage'
 import SearchBar from './components/SearchBar'
 import Spinner from './components/Spinner'
+import ThemeToggle from './components/ThemeToggle'
 import { useArtworks } from './hooks/useArtworks'
+import { useTheme } from './hooks/useTheme'
 
 export default function App() {
   const state = useArtworks()
+  const { theme, toggle } = useTheme()
   const [query, setQuery] = useState('')
 
   const artworks = state.status === 'success' ? state.artworks : null
@@ -23,10 +26,11 @@ export default function App() {
   }, [artworks, query])
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white py-6 text-center">
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <header className="relative border-b border-slate-200 bg-white px-14 py-6 text-center dark:border-slate-800 dark:bg-slate-900">
+        <ThemeToggle theme={theme} onToggle={toggle} />
         <h1 className="text-3xl font-bold">Каталог картин</h1>
-        <p className="text-slate-600">Art Institute of Chicago</p>
+        <p className="text-slate-600 dark:text-slate-300">Art Institute of Chicago</p>
       </header>
       <main className="mx-auto max-w-7xl p-6">
         {state.status === 'loading' && <Spinner />}
